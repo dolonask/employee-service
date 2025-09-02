@@ -1,5 +1,6 @@
 package kg.megalab.employee_service.services.impl;
 
+import jakarta.transaction.Transactional;
 import kg.megalab.employee_service.mappers.AccountMapper;
 import kg.megalab.employee_service.mappers.EmployeeMapper;
 import kg.megalab.employee_service.models.Account;
@@ -31,18 +32,19 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
 
+    @Transactional
     @Override
     public Long appendEmployee(EmployeeCreateDto employeeCreateDto) {
 
-       // Account account = accountService.createAccount(employeeCreateDto.getAccount());
+        Account account = AccountMapper.INSTANCE.accountDtoToAccount(employeeCreateDto.getAccount());
 
-        Account account1 = AccountMapper.INSTANCE.accountDtoToAccount(employeeCreateDto.getAccount());
-
-        //account1.setLogin("testdolon");
-
-
-        Employee employee = employeeMapper.employeeCreateDtoToEmployee(employeeCreateDto, account1);
+        Employee employee = employeeMapper.employeeCreateDtoToEmployee(employeeCreateDto, account);
         employee = employeeRepo.save(employee);
+
+        addressService.save(employeeCreateDto.getAddress(), employee);
+
+
+
 
 
         return employee.getId();
