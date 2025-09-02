@@ -43,6 +43,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         addressService.save(employeeCreateDto.getAddress(), employee);
 
+        contactService.saveContacts(employeeCreateDto.getContacts(), employee);
+
 
 
 
